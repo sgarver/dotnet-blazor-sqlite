@@ -1,0 +1,40 @@
+{
+    "name": "dotnet10-blazor-sqlite",
+
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+
+    "workspaceFolder": "/workspace",
+
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/workspace,type=bind",
+        "source=${localWorkspaceFolder}/data,target=/workspace/data,type=bind"
+    ],
+
+    "forwardPorts": [
+        5000,
+        5001
+    ],
+
+    "portsAttributes": {
+        "5000": {
+            "label": "HTTP"
+        },
+        "5001": {
+            "label": "HTTPS"
+        }
+    },
+
+    "containerEnv": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+    },
+
+    "customizations": {
+        "jetbrains": {
+            "backend": "Rider"
+        }
+    },
+
+    "postCreateCommand": "dotnet --info"
+}
