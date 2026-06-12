@@ -30,7 +30,7 @@ No manual setup required.
 ## 📁 Project Structure
 
 After bootstrap, the solution becomes:
-
+```text
 src/
 └── <AppName>.sln
     ├── <AppName>.Web        # Blazor UI
@@ -38,10 +38,12 @@ src/
     ├── <AppName>.Worker     # Background services
     ├── <AppName>.Services   # Business logic layer
     └── <AppName>.Data       # SQLite + repositories
+```
 
 Database file:
-
+```text
 data/app.db
+```
 
 ---
 
@@ -58,10 +60,12 @@ data/app.db
 
 ## 🐳 Dev Container Setup
 
+```text
 .devcontainer/
 ├── Dockerfile
 ├── devcontainer.json
 └── setup.sh
+```
 
 Responsibilities:
 - Dockerfile → .NET 10 SDK environment
